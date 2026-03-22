@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <center><title>Clínica Dental</title></center>
+</head>
+    <style>
+        .contenedor{
+            display:flex;
+            height:100vh;
+        }
+        .ladoImagen{
+            width:50%;
+            background-size:cover;
+            background-position:center;
+            color:rgb(5, 44, 86);
+            font-size:50px;
+            border-radius: 10px;
+        }
+
+        .ladoFormulario{
+            width: 50%;
+            color: white;
+            display:flex;
+            justify-content:center;
+            align-items: baseline;
+        }
+        form{
+            border-radius: 10px;
+            padding: 60px;
+            width: 500px;
+            margin: 20px auto;
+        }
+
+    
+    </style>
+    <body>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="equipo.html">Equipo</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        <div class="contenedor">
+             <div class="ladoImagen">
+                 <h1>Sonrisa Perfecta</h1>
+                 <br><br>
+                 <p><h3>Completa el siguiente formulario para agendar tu cita con nosotros.</h3></p>
+        
+             </div>
+        <div class="ladoFormulario">
+            <form id="miFormulario">
+            <h2>Agenda tu cita</h2>
+            <p><h3>¡Estamos listos para atenderte!</h3></p>
+           
+
+                <label>Nombre</label>
+                <input type="text" id="nombre" required>
+                    <br><br>
+                <label>Correo</label>
+                <input type="email" id="correo" required>
+                    <br><br>    
+                <label>Teléfono</label>
+                <input type="tel" id="telefono" required>
+                <br><br>
+                    <label>Servicio</label>
+                    <select id="servicio"  required>
+                        <option value="">Selecciona</option>
+                        <option>Limpieza dental</option>
+                        <option>Ortodoncia</option>
+                        <option>Blanqueamiento</option>
+                        <option>Extracción</option>
+                    </select>
+                    <br><br>
+
+                <label>Fecha</label>
+                <input type="date" id="fecha" required>
+                    <br><br>
+                    <button type="submit">Agendar cita</button>
+            </form>
+        </div>
+    </div>
+
+    <p class="mensaje" id="mensaje"></p>
+
+    <script>
+
+    const url = "https://script.google.com/macros/s/AKfycbwphgpSu_X0Mv7nIhAJFe1XGW_bD3CXUqha9n5XtYZlOjGMd5BfoMScVpix_eY_jVwEqQ/exec"
+    document.getElementById("miFormulario")
+    .addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        const datos = {
+            nombre: document.getElementById("nombre").value,
+            correo: document.getElementById("correo").value,
+            telefono: document.getElementById("telefono").value,
+            servicio: document.getElementById("servicio").value,
+            fecha: document.getElementById("fecha").value,
+        };
+
+        fetch(url, {
+            method:"POST",
+            body: JSON.stringify(datos)
+        }) 
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("mensaje").innerHTML =
+            "✅Datos guardados correctamente";
+            document.getElementById("miFormulario").reset();
+        })
+        .catch(error => {
+            document.getElementById("mensaje").innnerHTML =
+            "❌Error al guardar";
+        });
+
+    });
+
+   
+
+    </script>
+    </body>
+</html>
